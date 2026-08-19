@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GenLayer Spinner — Self-Drawing Mark</title>
+<style>
+  :root { --accent: #F5601F; }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:48px 24px; background:#f4f3f0; color:#1a1a18;
+         font:400 16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif; }
+  .wrap { max-width:900px; margin:0 auto; }
+  h1 { font-size:24px; font-weight:500; margin:0 0 6px; }
+  .lede { color:#6b6a66; margin:0 0 32px; max-width:62ch; }
+  .panels { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px; }
+  .panel { border-radius:14px; padding:36px 24px; text-align:center; }
+  .light { background:#fff; color:#1a1a18; border:1px solid #e6e4df; }
+  .dark  { background:#17171a; color:#f2f1ee; }
+  .sizes { display:flex; align-items:center; justify-content:center; gap:28px; min-height:92px; }
+  .cap { font-size:12px; letter-spacing:.04em; text-transform:uppercase; opacity:.5; margin-top:20px; }
+  .ctx { display:flex; align-items:center; gap:14px; padding:16px 22px; border-radius:14px;
+         background:#fff; border:1px solid #e6e4df; margin-bottom:16px; }
+  .ctx span { color:#6b6a66; font-size:15px; }
+  .btn { display:inline-flex; align-items:center; gap:10px; padding:10px 18px; border-radius:8px;
+         background:var(--accent); color:#fff; font-size:15px; border:none; }
+  footer { margin-top:44px; padding-top:20px; border-top:1px solid #e6e4df; font-size:14px; color:#6b6a66; }
+  code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px;
+         background:#e9e7e2; padding:2px 6px; border-radius:4px; }
+  @media (max-width:680px) { .panels { grid-template-columns:1fr; } }
+
+  .gl { display:block; }
+  .gl .trail, .gl .head { fill:none; stroke-width:9; stroke-linejoin:round; stroke-linecap:round;
+                          animation:gl-draw 1.6s ease-in-out infinite; }
+  .gl .trail { stroke:currentColor; stroke-dasharray:100; }
+  .gl .head  { stroke:var(--accent); stroke-dasharray:9 91; }
+  .gl .dcore { fill:currentColor; transform-origin:50px 59px; animation:gl-beat 1.6s ease-in-out infinite; }
+  @keyframes gl-draw { 0% { stroke-dashoffset:100; } 45%,55% { stroke-dashoffset:0; } 100% { stroke-dashoffset:-100; } }
+  @keyframes gl-beat { 0%,100% { transform:scale(.55); opacity:.3; } 50% { transform:scale(1); opacity:1; } }
+  @media (prefers-reduced-motion: reduce) {
+    .gl .trail, .gl .head, .gl .dcore { animation:none; }
+    .gl .trail { stroke-dashoffset:0; } .gl .head { opacity:0; }
+    .gl .dcore { transform:scale(1); opacity:1; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>GenLayer spinner — self-drawing mark</h1>
+  <p class="lede">The outline writes itself with an orange tip leading the stroke, holds, then unwrites. One SVG, no JavaScript; the stroke follows the surrounding text colour, so light and dark need no separate asset, and only the leading tip carries the accent.</p>
+
+  <div class="panels">
+    <div class="panel light">
+      <div class="sizes">
+        <svg class="gl" width="72" height="75" viewBox="0 0 100 104" role="img" aria-label="Loading"><path class="trail" pathLength="100" d="M50 8 L94 96 L50 74 L6 96 Z"/><path class="head" pathLength="100" d="M50 8 L94 96 L50 74 L6 96 Z"/><polygon class="dcore" points="50,44 61,62 50,74 39,62"/></svg>
+        <svg class="gl" width="40" height="42" viewBox="0 0 100 104" aria-hidden="true"><path class="trail" pathLength="100" d="M50 8 L94 96 L50 74 L6 96 Z"/><path class="head" pathLength="100" d="M50 8 L94 96 L50 74 L6 96 Z"/><polygon class="dcore" points="50,44 61,62 50,74 39,62"/></svg>
+        <svg class="gl" width="24" height="25" viewBox="0 0 100 104" aria-hidden="true"><path class="trail" pathLength="100" d="M50 8 L94 96 L50 74 L6 96 Z"/><path class="head" pathLength="100" d="M50 8 L94 96 L50 74 L6 96 Z"/><polygon class="dcore" points="50,44 61,62 50,74 39,62"/></svg>
+      </div>
+      <div class="cap">Light · 72 / 40 / 24 px</div>
+    </div>
+    <div class="panel dark">
+      <div class="sizes">
+        <svg class="gl" width="72" height="75" viewBox="0 0 100 104" aria-hidden="true"><path class="trail" pathLength="100" d="M50 8 L94 96 L50 74 L6 96 Z"/><path class="head" pathLength="100" d="M50 8 L94 96 L50 74 L6 96 Z"/><polygon class="dcore" points="50,44 61,62 50,74 39,62"/></svg>
+        <svg class="gl" width="40" height="42" viewBox="0 0 100 104" aria-hidden="true"><path class="trail" pathLength="100" d="M50 8 L94 96 L50 74 L6 96 Z"/><path class="head" pathLength="100" d="M50 8 L94 96 L50 74 L6 96 Z"/><polygon class="dcore" points="50,44 61,62 50,74 39,62"/></svg>
+        <svg class="gl" width="24" height="25" viewBox="0 0 100 104" aria-hidden="true"><path class="trail" pathLength="100" d="M50 8 L94 96 L50 74 L6 96 Z"/><path class="head" pathLength="100" d="M50 8 L94 96 L50 74 L6 96 Z"/><polygon class="dcore" points="50,44 61,62 50,74 39,62"/></svg>
+      </div>
+      <div class="cap">Dark · 72 / 40 / 24 px</div>
+    </div>
+  </div>
+
+  <div class="ctx">
+    <svg class="gl" width="20" height="21" viewBox="0 0 100 104" aria-hidden="true"><path class="trail" pathLength="100" d="M50 8 L94 96 L50 74 L6 96 Z"/><path class="head" pathLength="100" d="M50 8 L94 96 L50 74 L6 96 Z"/><polygon class="dcore" points="50,44 61,62 50,74 39,62"/></svg>
+    <span>Inline loading state — writing to chain…</span>
+  </div>
+  <div class="ctx">
+    <button class="btn" style="color:#fff"><svg class="gl" width="18" height="19" viewBox="0 0 100 104" aria-hidden="true"><path class="trail" pathLength="100" d="M50 8 L94 96 L50 74 L6 96 Z"/><path class="head" pathLength="100" d="M50 8 L94 96 L50 74 L6 96 Z"/><polygon class="dcore" points="50,44 61,62 50,74 39,62"/></svg>Submitting</button>
+    <span>Inside a filled button — the trail takes the button's own colour.</span>
+  </div>
+
+  <footer>Standalone asset: <code>spinner-draw.svg</code>. Inline usage inherits <code>currentColor</code>; the accent is fixed to GenLayer orange <code>#F5601F</code>. Respects <code>prefers-reduced-motion</code>. Loop is 1.6s.</footer>
+
+</div>
+</body>
+</html>
