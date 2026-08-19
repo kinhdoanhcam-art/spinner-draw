@@ -3,7 +3,7 @@
 An animated loading spinner built on the GenLayer mark, for the Portal's
 loading pages and loading states.
 
-**Live demo:** `<add your deployment URL>`
+**Live demo:** `<https://spinner-draw.vercel.app/>`
 
 The outline writes itself with an orange tip leading the stroke, holds
 briefly at completion, then unwrites and repeats. One continuous line and one
